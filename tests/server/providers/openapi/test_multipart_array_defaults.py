@@ -292,7 +292,12 @@ def _scalar_array_parts(
         part.get_param("name", header="content-disposition") == "values"
         for part in parts
     )
-    return [part.get_payload(decode=True).decode() for part in parts]
+    payloads = []
+    for part in parts:
+        payload = part.get_payload(decode=True)
+        assert isinstance(payload, bytes)
+        payloads.append(payload.decode())
+    return payloads
 
 
 @pytest.mark.parametrize(
